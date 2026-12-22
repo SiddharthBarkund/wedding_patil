@@ -1,0 +1,17 @@
+begin;
+create table public.rsvps(id bigint generated always as identity primary key, name text not null check(length(trim(name)) between 1 and 100),phone text not null check(phone ~ '^[+0-9 ()-]{10,18}$'),attendance text not null check(attendance in ('yes','no')),created_at timestamptz default now());
+create table public.wishes(id bigint generated always as identity primary key,name text not null check(length(trim(name)) between 1 and 100),message text not null check(length(trim(message)) between 1 and 500),approved boolean not null default false,created_at timestamptz default now());
+alter table public.rsvps enable row level security;
+alter table public.wishes enable row level security;
+revoke all on public.rsvps,public.wishes from public,anon,authenticated;
+grant insert(name,phone,attendance) on public.rsvps to anon,authenticated;
+grant insert(name,message) on public.wishes to anon,authenticated;
+grant select on public.wishes to anon,authenticated;
+grant select on public.rsvps to authenticated;
+grant update(approved) on public.wishes to authenticated;
+create policy guest_response on public.rsvps for insert to anon,authenticated with check(true);
+create policy guest_message on public.wishes for insert to anon,authenticated with check(not approved);
+create policy approved_messages on public.wishes for select using(approved);
+create policy moderate_messages on public.wishes for all to authenticated using(auth.jwt()->'app_metadata'->>'wedding_admin'='true') with check(auth.jwt()->'app_metadata'->>'wedding_admin'='true');
+create policy read_responses on public.rsvps for select to authenticated using(auth.jwt()->'app_metadata'->>'wedding_admin'='true');
+commit;
