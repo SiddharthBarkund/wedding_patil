@@ -338,7 +338,7 @@ function ScratchInvitation() {
         if (pixels[(y * canvas.width + x) * 4 + 3] < 80) transparent++;
       }
     }
-    if (transparent / sampled > 0.25) setRevealed(true);
+    if (transparent / sampled >= 0.1) setRevealed(true);
   };
 
   return (
