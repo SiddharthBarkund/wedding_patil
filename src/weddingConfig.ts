@@ -1,4 +1,4 @@
-﻿const venue = "राजयोग मंगल कार्यालय";
+const venue = "राजयोग मंगल कार्यालय";
 const muhurta = "दुपारी २:०१ वाजता";
 
 export const weddingConfig = {
@@ -17,7 +17,7 @@ export const weddingConfig = {
   weddingDate: "2027-02-12T14:01:00+05:30",
   muhurta,
   venue,
-  family: "समस्त बारकुंड परिवार",
+  family: "समस्त बारकुंड व पाटील परिवार",
   address: "हॉटेल शिवम प्राईड शेजारी, जेऊर–टेंभुर्णी रोड, शेलगाव (वांगी), ता. करमाळा, जि. सोलापूर",
   mapsUrl: "https://maps.app.goo.gl/eGkt4LGSfJ2Z7zpp7",
   mapsEmbedUrl: "",

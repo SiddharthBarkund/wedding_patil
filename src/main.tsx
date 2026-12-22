@@ -1,4 +1,4 @@
-﻿import "@fontsource/tiro-devanagari-marathi/400.css";
+import "@fontsource/tiro-devanagari-marathi/400.css";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { useReducedMotion } from "framer-motion";
@@ -167,10 +167,13 @@ function BrideGroom() {
     <section id="couple" className="dark">
       <Title>वधू आणि वर</Title>
       <div className="profiles paper">
-        {[c.bride, c.groom].map((p) => (
+        {[
+          { ...c.bride, label: `चि. सौ. कां. ${c.bride.name}` },
+          { ...c.groom, label: `चि. ${c.groom.name}` },
+        ].map((p) => (
           <article key={p.name}>
-            <div className="portrait-frame"><img src={p.photo} alt={p.name} /></div>
-            <h3>{p.name}</h3>आई-वडील · {p.parents}
+            <div className="portrait-frame"><img src={p.photo} alt={p.label} /></div>
+            <h3>{p.label}</h3>आई-वडील · {p.parents}
             <br />
             मूळ गाव · {p.native}
           </article>
