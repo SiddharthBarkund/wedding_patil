@@ -17,7 +17,7 @@ export const weddingConfig = {
   weddingDate: "2027-02-12T14:01:00+05:30",
   muhurta,
   venue,
-  family: "समस्त बारकुंड व पाटील परिवार",
+  family: "समस्त पाटील व बारकुंड परिवार",
   address: "हॉटेल शिवम प्राईड शेजारी, जेऊर–टेंभुर्णी रोड, शेलगाव (वांगी), ता. करमाळा, जि. सोलापूर",
   mapsUrl: "https://maps.app.goo.gl/eGkt4LGSfJ2Z7zpp7",
   mapsEmbedUrl: "",
@@ -28,7 +28,6 @@ export const weddingConfig = {
   websiteUrl: "",
   pdf: "",
   ceremonies: [
-    { name: "मेहंदी समारंभ", photo: "/art/ceremony1.jpg", date: "बुधवार, १० फेब्रुवारी २०२७", time: "दुपारी ४ वाजता", place: "स्थळ कळविण्यात येईल" },
     { name: "साखरपुडा व हळदी समारंभ", photo: "/art/ceremony2.jpg", date: "गुरुवार, ११ फेब्रुवारी २०२७", time: "सायंकाळी ६ वाजता", place: venue },
     { name: "शुभविवाह", photo: "/art/ceremony3.jpg", date: "शुक्रवार, १२ फेब्रुवारी २०२७", time: muhurta, place: venue },
   ],

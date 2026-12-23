@@ -165,11 +165,11 @@ function WeddingCountdown() {
 function BrideGroom() {
   return (
     <section id="couple" className="dark">
-      <Title>वधू आणि वर</Title>
+      <Title>वर आणि वधू</Title>
       <div className="profiles paper">
         {[
-          { ...c.bride, label: `चि. सौ. कां. ${c.bride.name}` },
           { ...c.groom, label: `चि. ${c.groom.name}` },
+          { ...c.bride, label: `चि. सौ. कां. ${c.bride.name}` },
         ].map((p) => (
           <article key={p.name}>
             <div className="portrait-frame"><img src={p.photo} alt={p.label} /></div>
@@ -347,7 +347,7 @@ function ScratchInvitation() {
       <div className={"scratch-card" + (revealed ? " revealed" : "")}>
         <div className="scratch-message" aria-live="polite">
           <GoldenOrnament />
-          <p>आमच्या माऊच्या लग्नाला यायचं हंऽऽऽ! ❤️</p>
+          <p>आमच्या मामाच्या लग्नाला यायचं हंऽऽऽ! ❤️</p>
         </div>
         {!revealed && (
           <canvas

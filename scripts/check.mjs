@@ -51,7 +51,7 @@ try {
   await p.mouse.move(box.x + box.width - 10, box.y + 145);
   await p.mouse.up();
   await scratch.waitFor({ state: "detached" });
-  await p.getByText("आमच्या माऊच्या लग्नाला यायचं हंऽऽऽ! ❤️").waitFor();
+  await p.getByText("आमच्या मामाच्या लग्नाला यायचं हंऽऽऽ! ❤️").waitFor();
   await p.goto("http://127.0.0.1:5173/admin", {
     waitUntil: "domcontentloaded",
   });
